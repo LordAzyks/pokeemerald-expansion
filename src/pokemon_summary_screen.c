@@ -4007,12 +4007,48 @@ static void PrintMoveNameAndPP(u8 moveIndex)
 static void PrintMovePowerAndAccuracy(u16 moveIndex)
 {
     const u8 *text;
+    u8 monFriendship = GetMonData(&gPlayerParty[sMonSummaryScreen->curMonIndex], MON_DATA_FRIENDSHIP);
     if (moveIndex != MOVE_NONE)
     {
         FillWindowPixelRect(PSS_LABEL_WINDOW_MOVES_POWER_ACC, PIXEL_FILL(0), 53, 0, 19, 32);
 
         u32 power = GetMovePower(moveIndex);
-        if (power < 2)
+        u32 effect = GetMoveEffect(moveIndex);
+
+        if (moveIndex == MOVE_RETURN)
+        {
+            ConvertIntToDecimalStringN(gStringVar1, (10 * monFriendship / 25), STR_CONV_MODE_RIGHT_ALIGN, 3);
+            text = gStringVar1;
+        }
+        else if (moveIndex == MOVE_FRUSTRATION)
+        {
+            ConvertIntToDecimalStringN(gStringVar1, (10 * (MAX_FRIENDSHIP - monFriendship) / 25), STR_CONV_MODE_RIGHT_ALIGN, 3);
+            text = gStringVar1;
+        }
+        else if (effect == EFFECT_HM || effect == EFFECT_STONE_AXE) {
+            switch(move)
+            {
+                case MOVE_FLASH:
+                case MOVE_DIVE:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(2.5));
+                    break;
+                case MOVE_CUT:
+                case MOVE_ROCK_SMASH:
+                case MOVE_STRENGTH:
+                case MOVE_FLY:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(5));
+                    break;
+                case MOVE_WATERFALL:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(7.5));
+                    break;
+                case MOVE_SURF:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(10));
+                    break;
+                default:
+                    break;
+            }
+        }
+        else if (power < 2)
         {
             text = gText_ThreeDashes;
         }

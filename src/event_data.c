@@ -274,3 +274,18 @@ bool8 FlagGet(u16 id)
 
     return TRUE;
 }
+
+u8 BadgesNumber(void)
+{
+    if(FlagGet(FLAG_IS_CHAMPION))
+        return 8; // Being champion also mean having 8 Badges
+    
+    u8 badges = 0;
+    for (u8 i = 0; i < NUM_BADGES; i++)
+    {
+        if (FlagGet(gBadgeFlags[i])) // Some badges can be skipped
+            badges++;
+    }
+
+    return badges;
+}

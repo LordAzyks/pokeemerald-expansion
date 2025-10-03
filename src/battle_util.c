@@ -8166,6 +8166,29 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     case EFFECT_LAST_RESPECTS:
         basePower += (basePower * min(100, GetBattlerSideFaintCounter(battlerAtk)));
         break;
+    case EFFECT_STONE_AXE:    
+    case EFFECT_HM:
+        switch(move)
+        {
+            case MOVE_FLASH:
+            case MOVE_DIVE:
+                basePower += uq4_12_multiply(BadgesNumber(), UQ_4_12(2.5));
+                break;
+            case MOVE_CUT:
+            case MOVE_ROCK_SMASH:
+            case MOVE_STRENGTH:
+            case MOVE_FLY:
+                basePower += uq4_12_multiply(BadgesNumber(), UQ_4_12(5));
+                break;
+            case MOVE_WATERFALL:
+                basePower += uq4_12_multiply(BadgesNumber(), UQ_4_12(7.5));
+                break;
+            case MOVE_SURF:
+                basePower += uq4_12_multiply(BadgesNumber(), UQ_4_12(10));
+                break;
+            default:
+                break;
+        }
     default:
         break;
     }

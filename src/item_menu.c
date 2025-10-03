@@ -2662,6 +2662,31 @@ static void PrintTMHMMoveData(u16 itemId)
 
         // Print TMHM power
         u32 power = GetMovePower(move);
+        u32 effect = GetMoveEffect(move);
+        if (effect == EFFECT_HM || effect == EFFECT_STONE_AXE) {
+            switch(move)
+            {
+                case MOVE_FLASH:
+                case MOVE_DIVE:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(2.5));
+                    break;
+                case MOVE_CUT:
+                case MOVE_ROCK_SMASH:
+                case MOVE_STRENGTH:
+                case MOVE_FLY:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(5));
+                    break;
+                case MOVE_WATERFALL:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(7.5));
+                    break;
+                case MOVE_SURF:
+                    power += uq4_12_multiply(BadgesNumber(), UQ_4_12(10));
+                    break;
+                default:
+                    break;
+            }
+        }
+        
         if (power <= 1)
         {
             text = gText_ThreeDashes;
